@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Women's Day Love Letter</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Montserrat:wght@300;400;500;600&amp;family=Crimson+Text:ital@0;1&amp;display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; overflow: hidden; }
+    
+    .font-garamond { font-family: 'Cormorant Garamond', serif; }
+    .font-serif-italic { font-family: 'Crimson Text', serif; }
+    .font-sans { font-family: 'Montserrat', sans-serif; }
+    
+    /* Smooth background with gradients */
+    #app {
+      background: linear-gradient(135deg, #fef5f0 0%, #fdf2f8 50%, #f5edfa 100%);
+      position: relative;
+    }
+    
+    /* Subtle animated gradient orbs */
+    .gradient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0.15;
+      pointer-events: none;
+    }
+    
+    .orb-1 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, #ec407a 0%, transparent 70%);
+      top: -200px;
+      left: -200px;
+      animation: float-orb 8s ease-in-out infinite;
+    }
+    
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, #d946a6 0%, transparent 70%);
+      bottom: -150px;
+      right: -150px;
+      animation: float-orb 10s ease-in-out infinite reverse;
+    }
+    
+    @keyframes float-orb {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(30px, -30px); }
+    }
+    
+    /* Floating elements - more elegant */
+    .float-element {
+      position: fixed;
+      animation: float-gentle 8s ease-in-out infinite;
+      opacity: 0.25;
+      pointer-events: none;
+      font-size: 1.5rem;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+    }
+    
+    @keyframes float-gentle {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-35px) rotate(15deg); }
+    }
+    
+    /* Peony decoration - enhanced */
+    .peony-decoration {
+      position: absolute;
+      opacity: 0.4;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 8px rgba(212, 89, 143, 0.1));
+    }
+    
+    .peony-lg {
+      font-size: 4rem;
+      animation: float-peony 10s ease-in-out infinite;
+    }
+    
+    @keyframes float-peony {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-40px) rotate(5deg); }
+    }
+    
+    /* Blooming peony SVG */
+    .blooming-peony {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    
+    .blooming-peony.show {
+      animation: peony-bloom 2.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    
+    @keyframes peony-bloom {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.3);
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+    
+    /* Individual peony petals */
+    .peony-petal {
+      transform-origin: center;
+    }
+    
+    .peony-petal.bloom {
+      animation: petal-unfold 2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    
+    @keyframes petal-unfold {
+      0% {
+        opacity: 0;
+        transform: rotateZ(var(--angle)) translateY(-15px) scale(0.6);
+      }
+      100% {
+        opacity: 1;
+        transform: rotateZ(var(--angle)) translateY(0) scale(1);
+      }
+    }
+    
+    /* Scent particles */
+    .scent-particle {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: radial-gradient(circle, rgba(212, 89, 143, 0.6) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: scent-drift 4s ease-out forwards;
+      pointer-events: none;
+    }
+    
+    @keyframes scent-drift {
+      0% {
+        opacity: 0.6;
+        transform: translate(0, 0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--drift-x), var(--drift-y)) scale(0.3);
+      }
+    }
+    
+    /* Confetti roses */
+    .confetti-rose {
+      position: fixed;
+      font-size: 2rem;
+      pointer-events: none;
+      animation: confetti-fall 3s ease-in forwards;
+    }
+    
+    @keyframes confetti-fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    
+    /* Envelope animations - stunning 3D design */
+    .envelope-container {
+      perspective: 1200px;
+      width: 420px;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: drop-shadow(0 40px 80px rgba(212, 89, 143, 0.28));
+    }
+    
+    .envelope:hover {
+      transform: translateY(-18px) rotateX(8deg) rotateY(-3deg) scale(1.08);
+      filter: drop-shadow(0 50px 100px rgba(212, 89, 143, 0.4));
+    }
+    
+    .envelope-body {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #fef9fb 0%, #fff4fa 50%, #fffcfe 100%);
+      border: 2px solid #ecc5dd;
+      border-radius: 8px;
+      box-shadow: 
+        inset 0 2px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -2px 5px rgba(0, 0, 0, 0.03),
+        0 35px 70px rgba(212, 89, 143, 0.2),
+        0 0 2px rgba(0, 0, 0, 0.08);
+      transform-style: preserve-3d;
+    }
+    
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 55%;
+      background: linear-gradient(180deg, #b84278 0%, #c94d83 35%, #d4598f 60%, #daa3b8 100%);
+      border-radius: 6px 6px 0 0;
+      transform-origin: top center;
+      transition: transform 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      z-index: 10;
+      box-shadow: 
+        inset 0 3px 10px rgba(0, 0, 0, 0.12),
+        inset -2px 2px 8px rgba(255, 255, 255, 0.15),
+        0 12px 28px rgba(0, 0, 0, 0.18);
+      transform-style: preserve-3d;
+    }
+    
+    .envelope.open .envelope-flap {
+      transform: rotateX(180deg) perspective(1000px);
+    }
+    
+    .envelope-inner {
+      position: absolute;
+      top: 14%;
+      left: 8%;
+      width: 84%;
+      height: 72%;
+      background: linear-gradient(135deg, #fffbf8 0%, #fff8f5 100%);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s ease 0.45s;
+      border: 1px solid #f2dce8;
+    }
+    
+    .envelope.open .envelope-inner {
+      opacity: 1;
+      transform: translateY(-90px);
+    }
+    
+    .envelope-text {
+      font-family: 'Crimson Text', serif;
+      font-size: 1.1rem;
+      color: #a74d78;
+      font-style: italic;
+      text-align: center;
+      padding: 20px;
+    }
+    
+    /* Heart seal - more refined */
+    .heart-seal {
+      position: absolute;
+      bottom: 28%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      animation: heartbeat 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    
+    @keyframes heartbeat {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      25% { transform: translateX(-50%) scale(1.15); }
+      50% { transform: translateX(-50%) scale(1); }
+    }
+    
+    /* Screen transitions */
+    .screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: scale(0.95) translateY(20px);
+      z-index: 20;
+    }
+    
+    .screen.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1) translateY(0);
+    }
+    
+    /* Button styles - professional */
+    .choice-btn {
+      padding: 15px 48px;
+      margin: 12px;
+      font-size: 1.05rem;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      border: none;
+      background: linear-gradient(135deg, #d4598f 0%, #d94f9c 100%);
+      color: white;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 12px 24px rgba(212, 89, 143, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .choice-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #e75ba3 0%, #ec6eb0 100%);
+      transition: left 0.4s ease;
+      z-index: -1;
+    }
+    
+    .choice-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(212, 89, 143, 0.4);
+    }
+    
+    .choice-btn:hover::before {
+      left: 0;
+    }
+    
+    .choice-btn:active {
+      transform: translateY(-2px);
+    }
+    
+    /* Letter content animations */
+    .letter-line {
+      opacity: 0;
+      transform: translateY(15px);
+      margin: 0.8rem 0;
+      line-height: 1.85;
+    }
+    
+    .letter-line.visible {
+      animation: fadeInUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Confirmation message */
+    #confirmation {
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      transform: scale(0.95);
+    }
+    
+    #confirmation.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+    
+    /* Sparkle effect - refined */
+    .sparkle {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: radial-gradient(circle, #ffd700 0%, #ffed4e 40%, transparent 70%);
+      border-radius: 50%;
+      animation: sparkle-fade 2s ease-out forwards;
+      pointer-events: none;
+    }
+    
+    @keyframes sparkle-fade {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0);
+      }
+    }
+    
+    /* Letter container */
+    .letter-scroll {
+      max-height: 65%;
+      overflow-y: auto;
+      padding: 0;
+      scrollbar-width: thin;
+      scrollbar-color: #d4b5d4 transparent;
+      scroll-behavior: smooth;
+    }
+    
+    .letter-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    .letter-scroll::-webkit-scrollbar-thumb {
+      background: #d4b5d4;
+      border-radius: 3px;
+    }
+    
+    .letter-scroll::-webkit-scrollbar-thumb:hover {
+      background: #c49fc4;
+    }
+    
+    .letter-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 250, 248, 0.95) 100%);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      border: 1px solid rgba(212, 89, 143, 0.15);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.05);
+    }
+    
+    /* Decorative divider */
+    .divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, #d4b5d4 25%, #d4b5d4 75%, transparent 100%);
+      margin: 1.5rem 0;
+    }
+    
+    /* Responsive */
+    @media (max-width: 640px) {
+      .envelope-container {
+        width: 320px;
+        height: 240px;
+      }
+      
+      .font-garamond {
+        font-size: 1.5rem;
+      }
+      
+      .choice-btn {
+        padding: 14px 36px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full overflow-hidden">
+  <!-- Ambient background elements -->
+  <div class="gradient-orb orb-1"></div>
+  <div class="gradient-orb orb-2"></div>
+  <div id="app" class="relative w-full h-full">
+   <!-- Floating decorations -->
+   <div id="floating-elements"></div><!-- Screen 1: Envelope -->
+   <div id="screen1" class="screen active">
+    <div class="envelope-container">
+     <div class="envelope" id="envelope" onclick="openEnvelope()">
+      <div class="envelope-body"></div>
+      <div class="envelope-flap"></div>
+      <div class="heart-seal">
+       <svg width="50" height="45" viewbox="0 0 50 45">
+        <path d="M25 45 L5 25 C-5 15 5 0 20 5 L25 10 L30 5 C45 0 55 15 45 25 Z" fill="#d4598f" />
+       </svg>
+      </div>
+      <div class="envelope-inner envelope-text">
+      </div>
+     </div>
+    </div>
+    <p class="mt-12 font-serif-italic text-lg text-rose-400/70 animate-bounce">Tap the envelope</p>
+   </div><!-- Screen 2: Question -->
+   <div id="screen2" class="screen">
+    <div class="text-center px-8 max-w-2xl">
+     <div class="mb-10">
+      <svg class="mx-auto" width="70" height="70" viewbox="0 0 50 45">
+       <path d="M25 45 L5 25 C-5 15 5 0 20 5 L25 10 L30 5 C45 0 55 15 45 25 Z" fill="#d4598f" />
+      </svg>
+     </div>
+     <h2 class="font-garamond text-5xl md:text-6xl text-rose-700 mb-16 leading-tight tracking-wide">Who is the most amazing woman in this world?</h2>
+     <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+      <button class="choice-btn" onclick="showAnswer()">Me</button> <button class="choice-btn" onclick="showAnswer()">Of course me</button>
+     </div>
+    </div>
+   </div><!-- Screen 3: Answer & Letter -->
+   <div id="screen3" class="screen">
+    <div class="w-full h-full flex flex-col items-center justify-start pt-12 pb-6">
+     <!-- Confirmation message -->
+     <div id="confirmation" class="text-center mb-10 px-6 opacity-0 transition-all duration-1000 transform scale-95">
+      <h2 id="confirmation-text" class="font-garamond text-4xl md:text-5xl text-rose-600 leading-relaxed">Yes! You are the most amazing woman in the world.</h2>
+     </div><!-- Letter container -->
+     <div class="letter-scroll w-full max-w-2xl px-6 md:px-4">
+      <div class="letter-card p-10 md:p-12">
+       <!-- Decorative header -->
+       <div class="text-center mb-8">
+        <div class="divider"></div>
+       </div><!-- Letter content -->
+       <div id="letter-content">
+        <p class="letter-line font-garamond text-2xl md:text-3xl text-rose-600 font-semibold mb-6" id="line-title">To the most amazing, prettiest, strongest woman I know, Happy Women's Day.</p>
+        <p class="letter-line font-serif-italic text-rose-700">I wish to see you always bloom like flowers and shine like stars.</p>
+        <p class="letter-line font-garamond text-rose-900">That's how it is going to be when we are finally together.</p>
+        <p class="letter-line font-garamond text-rose-900">When I finally get to show you my love, my care, make you as happy as I possibly can and be part of you, part of your struggles and giving you the peace you deserve.</p>
+        <p class="letter-line font-garamond text-rose-900">You are dealing with so much in life and still going strong and being the amazing woman you are.</p>
+        <p class="letter-line font-garamond font-semibold text-rose-600">You are doing your best and I'm so proud of you.</p>
+     
+        <p class="letter-line font-garamond text-rose-900">No matter how things turn out to be, I will always be by your side, your biggest supporter.</p>
+        <p class="letter-line font-garamond text-rose-900">Seeing you do well means the world to me because you are my happiness, my <span class="font-bold text-rose-600">EVERYTHING</span>.</p>
+        <p class="letter-line font-garamond text-3xl md:text-4xl text-rose-600 font-semibold mt-10">I love you forever, till my last breath and beyond.</p>
+       </div><!-- Decorative footer -->
+       <div class="text-center mt-10">
+        <div class="divider"></div>
+       </div>
+      </div>
+     </div><!-- Replay button --> <button onclick="restart()" class="mt-8 px-8 py-3 font-sans text-sm font-600 tracking-wide text-rose-600 hover:text-rose-700 transition-all duration-300 hover:scale-105 uppercase">↻ Read again</button>
+    </div>
+   </div>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      recipient_name: '',
+      recipient_title: 'To the most amazing, prettiest, strongest woman I know, Happy Women\'s Day.',
+      main_message: 'Yes! You are the most amazing woman in the world.',
+      closing_line: 'I love you forever, till my last breath and beyond.',
+      primary_color: '#d4598f',
+      secondary_color: '#f8f0f5',
+      text_color: '#4a4a4a',
+      accent_color: '#d946a6',
+      background_color: '#fef5f0'
+    };
+    
+    let config = { ...defaultConfig };
+    
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...defaultConfig, ...newConfig };
+          updateUI();
+        },
+        mapToCapabilities: (cfg) => ({
+          recolorables: [
+            {
+              get: () => cfg.background_color || defaultConfig.background_color,
+              set: (v) => window.elementSdk.setConfig({ background_color: v })
+            },
+            {
+              get: () => cfg.secondary_color || defaultConfig.secondary_color,
+              set: (v) => window.elementSdk.setConfig({ secondary_color: v })
+            },
+            {
+              get: () => cfg.text_color || defaultConfig.text_color,
+              set: (v) => window.elementSdk.setConfig({ text_color: v })
+            },
+            {
+              get: () => cfg.primary_color || defaultConfig.primary_color,
+              set: (v) => window.elementSdk.setConfig({ primary_color: v })
+            },
+            {
+              get: () => cfg.accent_color || defaultConfig.accent_color,
+              set: (v) => window.elementSdk.setConfig({ accent_color: v })
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ['recipient_name', cfg.recipient_name || defaultConfig.recipient_name],
+          ['recipient_title', cfg.recipient_title || defaultConfig.recipient_title],
+          ['main_message', cfg.main_message || defaultConfig.main_message],
+          ['closing_line', cfg.closing_line || defaultConfig.closing_line]
+        ])
+      });
+    }
+    
+    function updateUI() {
+      const app = document.getElementById('app');
+      const titleLine = document.getElementById('line-title');
+      const confirmationText = document.getElementById('confirmation-text');
+      
+      app.style.background = `linear-gradient(135deg, ${config.background_color} 0%, ${config.secondary_color} 50%, #f5edfa 100%)`;
+      titleLine.textContent = config.recipient_title || defaultConfig.recipient_title;
+      confirmationText.textContent = config.main_message || defaultConfig.main_message;
+      
+      // Update closure line dynamically if present
+      const closingLine = document.querySelector('.letter-line:last-child');
+      if (closingLine) {
+        closingLine.innerHTML = config.closing_line || defaultConfig.closing_line;
+      }
+    }
+    
+    // Create floating elements
+    function createFloatingElements() {
+      const container = document.getElementById('floating-elements');
+      if (!container) return;
+      
+      // Small decorative elements
+      const elements = ['🌸', '✨', '💕', '🌷', '⭐', '🌹', '💖'];
+      
+      for (let i = 0; i < 10; i++) {
+        const el = document.createElement('div');
+        el.className = 'float-element';
+        el.textContent = elements[Math.floor(Math.random() * elements.length)];
+        el.style.left = Math.random() * 100 + '%';
+        el.style.top = Math.random() * 100 + '%';
+        el.style.fontSize = (Math.random() * 16 + 10) + 'px';
+        el.style.animationDelay = (Math.random() * 5) + 's';
+        el.style.animationDuration = (Math.random() * 4 + 7) + 's';
+        container.appendChild(el);
+      }
+      
+      // Large peonies as decorative elements
+      const peonies = ['🌸'];
+      for (let i = 0; i < 3; i++) {
+        const peony = document.createElement('div');
+        peony.className = 'peony-decoration peony-lg';
+        peony.textContent = peonies[0];
+        
+        if (i === 0) {
+          peony.style.top = '10%';
+          peony.style.right = '5%';
+          peony.style.animationDelay = '0s';
+        } else if (i === 1) {
+          peony.style.bottom = '15%';
+          peony.style.left = '8%';
+          peony.style.animationDelay = '1.5s';
+        } else {
+          peony.style.top = '50%';
+          peony.style.right = '3%';
+          peony.style.animationDelay = '3s';
+        }
+        
+        container.appendChild(peony);
+      }
+    }
+    
+    // Open envelope animation
+    function openEnvelope() {
+      const envelope = document.getElementById('envelope');
+      envelope.classList.add('open');
+      
+      setTimeout(() => {
+        showScreen('screen2');
+      }, 1600);
+    }
+    
+    // Show answer and letter
+    function showAnswer() {
+      showScreen('screen3');
+      
+      // Trigger peony bloom animation
+      const peony = document.getElementById('blooming-peony');
+      if (peony) {
+        peony.classList.add('show');
+        const petals = peony.querySelectorAll('.peony-petal');
+        petals.forEach((petal, i) => {
+          setTimeout(() => {
+            petal.classList.add('bloom');
+            createScentParticles();
+          }, i * 80);
+        });
+      }
+      
+      setTimeout(() => {
+        const confirmation = document.getElementById('confirmation');
+        confirmation.classList.add('show');
+        confirmation.style.opacity = '1';
+        confirmation.style.transform = 'scale(1)';
+      }, 300);
+      
+      // Animate letter lines with staggered timing - reveal one by one
+      const lines = document.querySelectorAll('.letter-line');
+      lines.forEach((line, index) => {
+        setTimeout(() => {
+          line.classList.add('visible');
+        }, 1600 + (index * 600));
+      });
+      
+      // Add confetti roses
+      createConfetti();
+    }
+    
+    // Screen transition
+    function showScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const screen = document.getElementById(screenId);
+      if (screen) screen.classList.add('active');
+    }
+    
+    // Create sparkle effects
+    function createSparkles() {
+      const app = document.getElementById('app');
+      
+      for (let i = 0; i < 25; i++) {
+        setTimeout(() => {
+          const sparkle = document.createElement('div');
+          sparkle.className = 'sparkle';
+          const x = (Math.random() - 0.5) * 40;
+          const y = (Math.random() - 0.5) * 40;
+          sparkle.style.setProperty('--tx', `${x}px`);
+          sparkle.style.setProperty('--ty', `${y}px`);
+          sparkle.style.left = Math.random() * 100 + '%';
+          sparkle.style.top = Math.random() * 100 + '%';
+          sparkle.style.animationDelay = (Math.random() * 0.5) + 's';
+          app.appendChild(sparkle);
+          
+          setTimeout(() => sparkle.remove(), 2500);
+        }, i * 100);
+      }
+    }
+    
+    // Create scent particles around the blooming peony
+    function createScentParticles() {
+      const app = document.getElementById('app');
+      const peonyRect = document.getElementById('blooming-peony')?.getBoundingClientRect();
+      
+      if (!peonyRect) return;
+      
+      for (let i = 0; i < 8; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'scent-particle';
+        
+        const angle = (Math.random() * Math.PI * 2);
+        const distance = 80 + Math.random() * 120;
+        const driftX = Math.cos(angle) * distance;
+        const driftY = Math.sin(angle) * distance;
+        
+        particle.style.left = peonyRect.left + peonyRect.width / 2 + 'px';
+        particle.style.top = peonyRect.top + peonyRect.height / 2 + 'px';
+        particle.style.setProperty('--drift-x', `${driftX}px`);
+        particle.style.setProperty('--drift-y', `${driftY}px`);
+        particle.style.animationDelay = (Math.random() * 0.3) + 's';
+        
+        app.appendChild(particle);
+        
+        setTimeout(() => particle.remove(), 4500);
+      }
+    }
+    
+    // Create confetti roses when they confirm
+    function createConfetti() {
+      const app = document.getElementById('app');
+      
+      for (let i = 0; i < 20; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti-rose';
+          confetti.textContent = '🌹';
+          confetti.style.left = Math.random() * 100 + '%';
+          confetti.style.top = '-40px';
+          confetti.style.animationDuration = (2 + Math.random() * 1.5) + 's';
+          confetti.style.animationDelay = (Math.random() * 0.5) + 's';
+          app.appendChild(confetti);
+          
+          setTimeout(() => confetti.remove(), 4000);
+        }, i * 120);
+      }
+    }
+    
+    // Restart experience
+    function restart() {
+      const envelope = document.getElementById('envelope');
+      envelope.classList.remove('open');
+      
+      const peony = document.getElementById('blooming-peony');
+      if (peony) {
+        peony.classList.remove('show');
+        peony.querySelectorAll('.peony-petal').forEach(p => p.classList.remove('bloom'));
+      }
+      
+      const confirmation = document.getElementById('confirmation');
+      confirmation.classList.remove('show');
+      confirmation.style.opacity = '0';
+      confirmation.style.transform = 'scale(0.95)';
+      
+      document.querySelectorAll('.letter-line').forEach(line => {
+        line.classList.remove('visible');
+      });
+      
+      showScreen('screen1');
+    }
+    
+    // Initialize
+    createFloatingElements();
+    updateUI();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d8d6b6290635a6f',t:'MTc3MjkyNjU1Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
